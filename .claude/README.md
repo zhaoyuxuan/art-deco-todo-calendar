@@ -17,8 +17,56 @@ This project uses the official Anthropic `frontend-design` plugin to create dist
 
 ## Configuration Files
 
+### Core Configuration
 - `settings.local.json` - Local Claude Code settings including enabled plugins
 - `../.mcp.json` - MCP server configuration for Playwright integration
+
+### Custom Commands
+
+#### `/quick-visual-check` (or `/qvc`)
+Fast UI verification workflow for immediate post-implementation checks.
+
+**Features:**
+- Navigate to modified page/component
+- Capture screenshot at desktop viewport (1440px)
+- Check browser console for errors/warnings
+- Test primary user interactions
+- Report findings with visual evidence
+
+**Usage:**
+```
+/qvc Check the new todo creation modal
+/quick-visual-check Verify the updated button styles on the calendar page
+```
+
+#### `/design-review`
+Comprehensive design review command for pre-merge validation.
+
+**Features:**
+- Full accessibility audit
+- Mobile responsiveness check
+- Edge case testing
+- Visual regression detection
+- Design consistency verification
+
+**Usage:**
+```
+/design-review
+```
+
+### Custom Agents
+
+#### `design-review-agent`
+Specialized agent for thorough design validation before deployment.
+
+**Capabilities:**
+- Automated Playwright testing across viewports
+- Screenshot comparison
+- Console error detection
+- Accessibility compliance checking
+- Performance monitoring
+
+Access via the design-review command or invoke directly for design-related tasks.
 
 ## Usage
 
