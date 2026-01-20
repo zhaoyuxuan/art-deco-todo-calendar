@@ -182,71 +182,114 @@ art-deco-todo-calendar/
 └── .mcp.json                    # MCP server configuration
 ```
 
-## Development Roadmap
+## 📈 Development History
 
-### ✅ Phase 1.1 - Project Setup (Complete)
-- [x] Next.js 14 with TypeScript and Tailwind
-- [x] Prisma with PostgreSQL
-- [x] shadcn/ui setup
-- [x] Folder structure
-- [x] Server Actions for CRUD
+### ✅ Phase 1: MVP Features (Complete)
+- [x] Next.js 16 with App Router and TypeScript
+- [x] Prisma ORM with PostgreSQL
+- [x] Server Actions for CRUD operations
+- [x] Todo creation, completion, and deletion
+- [x] Calendar view with month grid
+- [x] List view for detailed todo display
+- [x] View toggle (Calendar/List)
+- [x] Backlog system for undated todos
+- [x] Today indicator with visual highlighting
 
-### 🚧 Phase 1.2 - Basic Todo List (Next)
-- [ ] Todo form component
-- [ ] Todo list rendering
-- [ ] Mark complete/incomplete
-- [ ] Delete functionality
+### ✅ Phase 2: Art Deco Design (Complete)
+- [x] Custom Art Deco color palette (gold, ivory, navy)
+- [x] Distinctive typography (Playfair Display + Cormorant Garamond)
+- [x] Geometric patterns and ornamental elements
+- [x] Golden accents and luxury styling
+- [x] Smooth animations and transitions
+- [x] Responsive layout optimization
+- [x] OKLCH color space implementation
 
-### 📋 Phase 1.3 - Calendar Integration
-- [ ] Month view calendar grid
-- [ ] Show todos on calendar
-- [ ] Click date to create todo
-- [ ] Backlog sidebar
+### ✅ Phase 3: Developer Experience (Complete)
+- [x] Claude Code integration with frontend-design plugin
+- [x] Custom `/quick-visual-check` command
+- [x] Custom `/design-review` command
+- [x] Playwright MCP server for testing
+- [x] Comprehensive documentation
+- [x] Git repository setup
+- [x] Vercel deployment configuration
 
-### 📋 Phase 1.4 - Drag & Drop
-- [ ] Drag todos between dates
-- [ ] Drag from backlog to calendar
-- [ ] Optimistic updates
-
-### 📋 Phase 2 - Enhancements
-- [ ] Filters (show/hide completed)
-- [ ] Search functionality
-- [ ] Tags/categories
-- [ ] Week view
+### 🚀 Future Enhancements
+- [ ] Drag-and-drop todo rescheduling (dnd-kit already installed)
+- [ ] Dark mode toggle with Art Deco dark theme
+- [ ] Week view option
+- [ ] Quick add from calendar cell
+- [ ] Todo detail dialog with full description
+- [ ] Tags/categories system
+- [ ] Multi-user support with authentication
+- [ ] Export to iCal format
 - [ ] Keyboard shortcuts
+- [ ] Search and filter functionality
 
-## Available Commands
+## 🚀 Deployment
+
+### Deploy to Vercel (Recommended)
+
+1. **Install Vercel CLI**:
+   ```bash
+   npm install -g vercel
+   ```
+
+2. **Login to Vercel**:
+   ```bash
+   vercel login
+   ```
+
+3. **Deploy**:
+   ```bash
+   vercel --prod
+   ```
+
+4. **Set up Vercel Postgres**:
+   - Go to your project dashboard on [vercel.com](https://vercel.com)
+   - Navigate to Storage → Create Database → Select Postgres
+   - Click "Connect" to link it to your project
+   - The `DATABASE_URL` will be automatically added to environment variables
+
+5. **Run Database Migration** (after connecting Postgres):
+   ```bash
+   vercel env pull
+   npx prisma migrate deploy
+   vercel --prod
+   ```
+
+### Alternative: Deploy from GitHub
+
+1. Push your code to GitHub (already done!)
+2. Go to [vercel.com/new](https://vercel.com/new)
+3. Import your `art-deco-todo-calendar` repository
+4. Vercel will auto-detect Next.js and configure build settings
+5. Add Vercel Postgres storage as described above
+6. Deploy!
+
+## 💻 Available Commands
 
 ```bash
 # Development
-npm run dev          # Start dev server
+npm run dev          # Start development server (port 3000)
 npm run build        # Build for production
 npm run start        # Start production server
 npm run lint         # Run ESLint
 
 # Database
-npx prisma studio           # Open Prisma Studio GUI
-npx prisma migrate dev      # Create and run migration
-npx prisma generate         # Generate Prisma Client
-npx prisma db push          # Push schema changes (dev only)
-```
+npx prisma studio         # Open Prisma Studio GUI
+npx prisma migrate dev    # Create and run migration (development)
+npx prisma migrate deploy # Run migrations (production)
+npx prisma generate       # Generate Prisma Client
 
-## Next Steps
+# Testing (with Playwright MCP)
+# Use Claude Code commands:
+/qvc                      # Quick visual check
+/design-review           # Comprehensive design audit
 
-**To continue development:**
-
-1. Implement the TodoForm component with create/edit functionality
-2. Build the CalendarGrid component for month view
-3. Add interactivity with optimistic updates
-4. Implement drag-and-drop functionality
-
-**Example prompt for next step:**
-```
-Build the TodoForm component in components/todos/todo-form.tsx that:
-- Has inputs for title, description, and due date
-- Uses shadcn/ui form components
-- Calls the createTodo Server Action
-- Shows in a Dialog when triggered
+# Version Control
+git add .
+git commit -m "message"
+git push
 ```
 
 ## Learn More
